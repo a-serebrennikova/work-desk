@@ -1,10 +1,23 @@
-import { taskBodySchema, taskIdParamsSchema } from "../schemas/taskSchema";
+import {
+  taskBodySchema,
+  taskIdParamsSchema,
+} from "../schemas/taskSchema";
+import { projectIdParamsSchema } from "../schemas/projectSchema";
 import TaskService from "../services/TaskService";
+import ProjectService from "../services/ProjectService";
 import type { Request, Response } from "express";
 
 class TaskController {
   async getTasks(_req: Request, res: Response) {
     const tasks = await TaskService.getTasks();
+
+    res.status(200).json(tasks);
+  }
+
+  async getTasksByProject(req: Request, res: Response) {
+    const { id } = projectIdParamsSchema.parse(req.params);
+    await ProjectService.getProject(id);
+    const tasks = await TaskService.getTasksByProject(id);
 
     res.status(200).json(tasks);
   }

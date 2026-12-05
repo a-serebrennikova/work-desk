@@ -6,7 +6,19 @@ import { AppError } from "../errors/AppError";
 
 class TaskService {
   async getTasks() {
-    const result = await pool.query<Task>("SELECT * FROM tasks");
+    const result = await pool.query<Task>(
+      "SELECT * FROM tasks ORDER BY project_id ASC, position ASC, id ASC",
+    );
+
+    return result.rows;
+  }
+
+  async getTasksByProject(projectId: number) {
+    const result = await pool.query<Task>(
+      "SELECT * FROM tasks WHERE project_id = $1 ORDER BY position ASC, id ASC",
+      [projectId],
+    );
+
     return result.rows;
   }
 

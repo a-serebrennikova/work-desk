@@ -26,7 +26,13 @@ class TaskService {
     const result = await pool.query<Task>("SELECT * FROM tasks WHERE id = $1", [
       id,
     ]);
-    return result.rows[0];
+    const task = result.rows[0];
+
+    if (!task) {
+      throw new AppError(404, "Task not found");
+    }
+
+    return task;
   }
 
   async createTask(body: TaskBody) {

@@ -1,7 +1,13 @@
 <template>
   <li :key="project.id" class="project-item">
     <div class="project-item">
-      <el-text class="mx-1" size="large">{{ project.name }}</el-text>
+      <el-button
+        :key="project.name"
+        link
+        @click="$router.push(`/projects/${project.id}`)"
+      >
+        <el-text class="mx-1" size="large">{{ project.name }}</el-text>
+      </el-button>
     </div>
 
     <el-button
@@ -16,18 +22,14 @@
 
 <script setup lang="ts">
 import { Delete } from "@element-plus/icons-vue";
-import axios from "axios";
 import { ElMessage } from "element-plus";
 import { ref } from "vue";
-
-interface Project {
-  id: number;
-  name: string;
-}
+import { api } from "@/api";
+import type { TProject } from "../../generated";
 
 const isDeleting = ref(false);
 const props = defineProps<{
-  project: Project;
+  project: TProject;
 }>();
 
 async function deleteProject() {
@@ -35,10 +37,10 @@ async function deleteProject() {
 
   isDeleting.value = true;
   try {
-    await axios.delete(`/projects/${props.project.id}`);
+    await api.ProjectsService.deleteProject(props.project.id);
   } catch (error) {
     console.error("Error deleting project:", error);
-    ElMessage.error("Не удалось удалить проект. Попробуйте ещё раз.");
+    ElMessage.error("Error deleting project:");
   } finally {
     isDeleting.value = false;
   }

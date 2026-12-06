@@ -4,7 +4,7 @@
       <el-input v-model="project.name" placeholder="Project Name" clearable />
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" native-type="submit">Add Project</el-button>
+      <el-button type="primary" native-type="submit">Add</el-button>
     </el-form-item>
   </el-form>
 </template>

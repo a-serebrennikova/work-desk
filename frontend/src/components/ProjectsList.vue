@@ -11,12 +11,7 @@
 <script lang="ts">
 import type { PropType } from "vue";
 import ProjectItem from "./ProjectItem.vue";
-
-interface Project {
-  id: number;
-  name: string;
-  // description: string;
-}
+import type { TProject } from "../../generated";
 
 export default {
   components: {
@@ -25,7 +20,7 @@ export default {
   emits: ["delete"],
   props: {
     projects: {
-      type: Array as PropType<Project[]>,
+      type: Array as PropType<TProject[]>,
       required: true,
     },
   },

@@ -1,0 +1,100 @@
+---
+paths:
+  "/projects":
+    get:
+      tags:
+      - Projects
+      operationId: getAllProjects
+      summary: List projects
+      responses:
+        '200':
+          description: Projects returned successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "../components.yaml#/schemas/Project"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"
+    post:
+      tags:
+      - Projects
+      operationId: createProject
+      summary: Create a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "../components.yaml#/schemas/ProjectInput"
+      responses:
+        '201':
+          description: Project created
+          content:
+            application/json:
+              schema:
+                "$ref": "../components.yaml#/schemas/Project"
+        '400':
+          "$ref": "../components.yaml#/responses/BadRequest"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"
+  "/projects/{id}":
+    parameters:
+    - "$ref": "../components.yaml#/parameters/ProjectId"
+    get:
+      tags:
+      - Projects
+      operationId: getProject
+      summary: Get a project by ID
+      responses:
+        '200':
+          description: Project returned successfully
+          content:
+            application/json:
+              schema:
+                "$ref": "../components.yaml#/schemas/Project"
+        '400':
+          "$ref": "../components.yaml#/responses/BadRequest"
+        '404':
+          "$ref": "../components.yaml#/responses/NotFound"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"
+    put:
+      tags:
+      - Projects
+      operationId: updateProject
+      summary: Replace a project's editable fields
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "../components.yaml#/schemas/ProjectInput"
+      responses:
+        '200':
+          description: Project updated
+          content:
+            application/json:
+              schema:
+                "$ref": "../components.yaml#/schemas/Project"
+        '400':
+          "$ref": "../components.yaml#/responses/BadRequest"
+        '404':
+          "$ref": "../components.yaml#/responses/NotFound"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"
+    delete:
+      tags:
+      - Projects
+      operationId: deleteProject
+      summary: Delete a project
+      responses:
+        '204':
+          description: Project deleted
+        '400':
+          "$ref": "../components.yaml#/responses/BadRequest"
+        '404':
+          "$ref": "../components.yaml#/responses/NotFound"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"

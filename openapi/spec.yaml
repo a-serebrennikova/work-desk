@@ -1,0 +1,115 @@
+---
+openapi: 3.0.3
+info:
+  title: Work Desk API
+  version: 1.0.0
+  description: REST API contract for the Work Desk backend.
+servers:
+- url: http://localhost:3000
+  description: Local backend
+- url: http://localhost:5173/api
+  description: Frontend development server through the Vite API proxy
+tags:
+- name: Projects
+- name: Tasks
+- name: Health
+paths:
+  "/projects":
+    "$ref": "./projects/paths.yaml#/paths/~1projects"
+  "/projects/{id}":
+    "$ref": "./projects/paths.yaml#/paths/~1projects~1{id}"
+  "/tasks":
+    "$ref": "./tasks/paths.yaml#/paths/~1tasks"
+  "/tasks/project/{id}":
+    "$ref": "./tasks/paths.yaml#/paths/~1tasks~1project~1{id}"
+  "/tasks/{id}":
+    "$ref": "./tasks/paths.yaml#/paths/~1tasks~1{id}"
+  "/live":
+    get:
+      tags:
+      - Health
+      operationId: getLiveness
+      summary: Check whether the server is running
+      responses:
+        '200':
+          description: Server is running
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ok
+  "/health":
+    get:
+      tags:
+      - Health
+      operationId: getHealth
+      summary: Check server and database connectivity
+      responses:
+        '200':
+          description: Database is connected
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                - database
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ok
+                  database:
+                    type: string
+                    enum:
+                    - connected
+        '503':
+          description: Database is unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                - database
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - error
+                  database:
+                    type: string
+                    enum:
+                    - unavailable
+components:
+  parameters:
+    ProjectId:
+      "$ref": "./components.yaml#/parameters/ProjectId"
+    TaskId:
+      "$ref": "./components.yaml#/parameters/TaskId"
+  schemas:
+    ProjectInput:
+      "$ref": "./components.yaml#/schemas/ProjectInput"
+    Project:
+      "$ref": "./components.yaml#/schemas/Project"
+    TaskInput:
+      "$ref": "./components.yaml#/schemas/TaskInput"
+    Task:
+      "$ref": "./components.yaml#/schemas/Task"
+    Error:
+      "$ref": "./components.yaml#/schemas/Error"
+    ValidationError:
+      "$ref": "./components.yaml#/schemas/ValidationError"
+  responses:
+    BadRequest:
+      "$ref": "./components.yaml#/responses/BadRequest"
+    NotFound:
+      "$ref": "./components.yaml#/responses/NotFound"
+    InternalServerError:
+      "$ref": "./components.yaml#/responses/InternalServerError"

@@ -1,0 +1,29 @@
+{
+    "input": "../openapi/spec.yaml",
+    "output": "./generated",
+    "httpClient": "fetch",
+    "sortByRequired": false,
+    "enumPrefix": "E",
+    "excludeCoreServiceFiles": false,
+    "interfacePrefix": "I",
+    "typePrefix": "T",
+    "useCancelableRequest": false,
+    "useOptions": false,
+    "useSeparatedIndexes": false,
+    "useUnionTypes": false,
+    "modelsMode": "interfaces",
+    "useHistory": false,
+    "diffReport": "./.openapi-codegen-reports/openapi-diff-report.json",
+    "models": {
+        "mode": "interfaces"
+    },
+    "analyze": {
+        "useHistory": false,
+        "reportPath": "./.openapi-codegen-reports/openapi-diff-report.json"
+    },
+    "miracles": {
+        "enabled": true,
+        "confidence": 1,
+        "types": ["RENAME", "TYPE_COERCION"]
+    }
+}

@@ -1,0 +1,123 @@
+---
+paths:
+  "/tasks":
+    get:
+      tags:
+      - Tasks
+      operationId: getTasks
+      summary: List all tasks
+      responses:
+        '200':
+          description: Tasks returned successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "../components.yaml#/schemas/Task"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"
+    post:
+      tags:
+      - Tasks
+      operationId: createTask
+      summary: Create a task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "../components.yaml#/schemas/TaskInput"
+      responses:
+        '201':
+          description: Task created
+          content:
+            application/json:
+              schema:
+                "$ref": "../components.yaml#/schemas/Task"
+        '400':
+          "$ref": "../components.yaml#/responses/BadRequest"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"
+  "/tasks/project/{id}":
+    get:
+      tags:
+      - Tasks
+      operationId: getTasksByProject
+      summary: List tasks for a project
+      parameters:
+      - "$ref": "../components.yaml#/parameters/ProjectId"
+      responses:
+        '200':
+          description: Project tasks returned successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "../components.yaml#/schemas/Task"
+        '400':
+          "$ref": "../components.yaml#/responses/BadRequest"
+        '404':
+          "$ref": "../components.yaml#/responses/NotFound"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"
+  "/tasks/{id}":
+    parameters:
+    - "$ref": "../components.yaml#/parameters/TaskId"
+    get:
+      tags:
+      - Tasks
+      operationId: getTask
+      summary: Get a task by ID
+      responses:
+        '200':
+          description: Task returned successfully
+          content:
+            application/json:
+              schema:
+                "$ref": "../components.yaml#/schemas/Task"
+        '400':
+          "$ref": "../components.yaml#/responses/BadRequest"
+        '404':
+          "$ref": "../components.yaml#/responses/NotFound"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"
+    put:
+      tags:
+      - Tasks
+      operationId: updateTask
+      summary: Replace a task's editable fields
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "../components.yaml#/schemas/TaskInput"
+      responses:
+        '200':
+          description: Task updated
+          content:
+            application/json:
+              schema:
+                "$ref": "../components.yaml#/schemas/Task"
+        '400':
+          "$ref": "../components.yaml#/responses/BadRequest"
+        '404':
+          "$ref": "../components.yaml#/responses/NotFound"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"
+    delete:
+      tags:
+      - Tasks
+      operationId: deleteTask
+      summary: Delete a task
+      responses:
+        '204':
+          description: Task deleted
+        '400':
+          "$ref": "../components.yaml#/responses/BadRequest"
+        '404':
+          "$ref": "../components.yaml#/responses/NotFound"
+        '500':
+          "$ref": "../components.yaml#/responses/InternalServerError"

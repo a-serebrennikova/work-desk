@@ -1,0 +1,43 @@
+{
+  "name": "work-desk-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "run-p --race dev:backend dev:frontend",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace work-desk",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "npm run build --workspace backend",
+    "build:frontend": "npm run build --workspace work-desk",
+    "preview": "npm run preview --workspace work-desk",
+    "typecheck": "npm run typecheck:backend && npm run typecheck:frontend",
+    "typecheck:backend": "npm run typecheck --workspace backend",
+    "typecheck:frontend": "npm run type-check --workspace work-desk",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "npm run lint --workspace backend",
+    "lint:frontend": "npm run lint --workspace work-desk",
+    "lint:staged": "lint-staged",
+    "generate-api": "npm run generate-api --workspace work-desk",
+    "migrate": "npm run migrate --workspace backend",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "backend/src/**/*.ts": "eslint --max-warnings=0 --config backend/eslint.config.mjs",
+    "frontend/src/**/*.{ts,vue}": "eslint --max-warnings=0 --config frontend/eslint.config.mjs",
+    "frontend/vite.config.ts": "eslint --max-warnings=0 --config frontend/eslint.config.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.3.0",
+    "globals": "^17.6.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
+    "npm-run-all2": "^8.0.4",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.59.2"
+  }
+}
